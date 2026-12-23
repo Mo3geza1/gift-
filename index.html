@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Special Gift For You</title>
+<meta name="claude:search" content="A password-locked gift page with floating hearts. The visitor unlocks it, answers a forgiveness question with a cute cartoon, and reads a love letter.">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,700;1,500;1,700&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141825;--card:#202534;--line:#ffffff24;--btn:#3b4152;--text:#fff;--soft:#b9bfce;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Nunito,sans-serif;text-align:center;overflow-x:hidden}
+main{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;z-index:1}
+section{width:100%;max-width:420px}[hidden]{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px 24px}
+.lock{width:80px;height:80px;margin:0 auto 24px;border-radius:50%;border:1px solid var(--line);font-size:34px;display:grid;place-items:center}
+.eye{color:var(--soft);letter-spacing:.16em;font-size:13px}
+h1{font:700 36px/1.25 Gelasio,serif;margin:12px 0}
+p{color:var(--soft);line-height:1.9}
+input,button{font:800 17px Nunito,sans-serif;color:var(--text);border-radius:99px;border:1px solid var(--line)}
+input{width:100%;padding:18px;text-align:center;background:var(--bg);margin:12px 0 18px}
+button{background:var(--btn);padding:17px 30px;cursor:pointer;transition:transform .25s}
+.wide{width:100%}#err{color:#ff9aa8;min-height:1.9em;margin:8px 0 0}
+svg{width:min(78vw,300px);background:#fff;border-radius:50%;margin:16px 0 32px}
+.row{display:flex;gap:24px;justify-content:center;align-items:center;min-height:100px}
+#no{background:var(--card)}
+.letter h1{font-style:italic}.letter p{color:var(--text);text-align:left;font-size:18px}
+.sign{font:italic 500 40px Gelasio,serif;border-top:1px solid var(--line);padding-top:20px}
+.sign small{display:block;font:14px Nunito,sans-serif;letter-spacing:.12em;color:var(--soft);margin-bottom:8px}
+.f{position:fixed;bottom:-40px;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(30deg)}}
+</style>
+</head>
+<body>
+<main>
+<section id="s1" class="card">
+<div class="lock">🔒</div>
+<div class="eye">✦ PRIVATE &amp; PROTECTED ✦</div>
+<h1>Special Gift For You</h1>
+<p>Enter the secret date to open your gift ✨</p>
+<input id="pw" type="password" inputmode="numeric" placeholder="Enter Password" aria-label="Password">
+<button class="wide" id="open">Unlock Gift 🔓</button>
+<p id="err" role="alert"></p>
+</section>
+
+<section id="s2" hidden>
+<div class="eye">✦ JUST A SIMPLE QUESTION ✦</div>
+<h1>Will you forgive me?</h1>
+<svg viewBox="0 0 200 200" role="img" aria-label="Cute bunny with big eyes" stroke="#161616" stroke-width="4" stroke-linecap="round" fill="#fff">
+<path d="M68 75C45 5 80 5 90 68M110 68C120 5 155 5 132 75"/>
+<ellipse cx="100" cy="115" rx="62" ry="52"/>
+<g fill="#161616"><circle cx="76" cy="110" r="17"/><circle cx="124" cy="110" r="17"/></g>
+<g stroke="none"><circle cx="70" cy="103" r="6"/><circle cx="118" cy="103" r="6"/><g fill="#ff9fbd"><ellipse cx="58" cy="135" rx="11" ry="6"/><ellipse cx="142" cy="135" rx="11" ry="6"/></g></g>
+<path d="M90 135q5 8 10 0q5 8 10 0" fill="none"/>
+<path d="M100 184c-30-18-18-38 0-24c18-14 30 6 0 24z" fill="#ff5c7a"/>
+</svg>
+<div class="row"><button id="yes">Yes!</button><button id="no">No</button></div>
+</section>
+
+<section id="s3" class="card letter" hidden>
+<h1>To my favorite person,</h1>
+<p>You will always be my favorite person, my love, and my dearest one.</p>
+<p>Your tears are precious to me, and them falling means a lot to me. Don’t be upset with me. Anything I do is out of fear for you, because just as you are my love and my future wife, before all that, you are my daughter whom I worry about. ❤️</p>
+<p>Forever yours,<br>Mo3geza</p>
+<div class="sign"><small>WITH ALL MY LOVE,</small>Mo3geza ✨</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function float(t,size){const e=document.createElement('span');e.className='f';e.textContent=t;e.style.cssText=`left:${Math.random()*95}%;font-size:${size+Math.random()*18}px;animation-duration:${4+Math.random()*4}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),8500)}
+setInterval(()=>float('❤️',16),350);
+function burst(){for(let i=0;i<40;i++)setTimeout(()=>float(['🎉','✨','💖','❤️'][i%4],14),i*40)}
+function show(id){['s1','s2','s3'].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0);burst()}
+function unlock(){const v=$('pw').value.replace(/\D/g,'');if(v==='19102025')show('s2');else $('err').textContent='Wrong date, try again 💔'}
+$('open').onclick=unlock;
+$('pw').onkeydown=e=>{if(e.key==='Enter')unlock()};
+const words=['Just say yes!','Please? 🥺','Really?!'];let n=0;
+$('no').onclick=()=>{$('no').textContent=words[n%words.length];n++;$('yes').style.transform=`scale(${1+Math.min(n,5)*.07})`;burst()};
+$('yes').onclick=()=>show('s3');
+</script>
+</body>
+</html>
